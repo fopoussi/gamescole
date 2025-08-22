@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activité : {{ activity.title }}{% endblock %}
+
+{% block body %}
+<style>
+    .game-container { max-width: 800px; margin: 2em auto; padding: 2em; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .question-text { font-size: 1.5em; margin-bottom: 1em; color: #333; }
+    .answers-form ul { list-style: none; padding: 0; }
+    .answers-form li { margin-bottom: 0.5em; }
+    .answers-form label { display: block; padding: 1em; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: background-color 0.2s; }
+    .answers-form input[type="radio"] { display: none; }
+    .answers-form input[type="radio"]:checked + label { background-color: #e7f1ff; border-color: #007bff; }
+    .submit-btn { margin-top: 1em; padding: 0.8em 2em; }
+</style>
+
+<div class="game-container">
+    <h2>{{ activity.title }}</h2>
+    <p class="question-text">{{ question.text }}</p>
+
+    <form class="answers-form" action="{{ path('app_activity_submit', {id: activity.id}) }}" method="post">
+        <input type="hidden" name="token" value="{{ csrf_token('submit' ~ activity.id) }}">
+
+        <ul>
+            {% for answer in question.answers %}
+                <li>
+                    <input type="radio" id="answer-{{ answer.id }}" name="answer" value="{{ answer.id }}" required>
+                    <label for="answer-{{ answer.id }}">{{ answer.text }}</label>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <button type="submit" class="btn btn-primary submit-btn">Valider</button>
+    </form>
+</div>
+{% endblock %}
